@@ -86,6 +86,8 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const eventMessageRoutes = require("./routes/eventMessageRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
+const ticketRoutes = require("./routes/ticketRoutes");
+const attendanceRoutes = require("./routes/attendanceRoutes");
 
 app.use("/api/events", eventRoutes);
 app.use("/api/users", userRoutes);
@@ -97,6 +99,8 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/events", eventMessageRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/tickets", ticketRoutes);
+app.use("/api/events", attendanceRoutes);
 
 // ================================
 // STATIC FRONTEND

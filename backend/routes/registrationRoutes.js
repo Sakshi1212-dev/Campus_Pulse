@@ -6,6 +6,7 @@ const Registration = require("../models/Registration");
 const Event = require("../models/Event");
 const Notification = require("../models/Notification");
 const { verifyToken, requireRole } = require("../middleware/auth");
+const { issueTicket } = require("../utils/tickets");
 
 // Trim a text field from the form and cap its length, so a
 // registration can't be used to stuff huge strings in the database.
@@ -139,6 +140,21 @@ router.post("/", verifyToken, requireRole("student"), async (req, res) => {
                 { _id: eventId },
                 { $set: { status: "full" } }
             );
+
+        }
+
+        // Generate this registration's digital ticket (unique ticket id +
+        // QR token). If this ever fails the registration still stands - the
+        // ticket is created on the student's next visit to My Tickets.
+        try {
+
+            const ticketed = await issueTicket(savedRegistration._id);
+
+            if (ticketed) savedRegistration.ticketId = ticketed.ticketId;
+
+        } catch (ticketError) {
+
+            console.error("Failed to issue ticket:", ticketError);
 
         }
 
