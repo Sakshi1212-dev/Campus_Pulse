@@ -1,0 +1,344 @@
+/* ================= SCAN TICKETS (host) ================= */
+
+.scan-event-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 940px;
+  margin-bottom: 22px;
+}
+
+.scan-event-bar label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scan-event-bar select {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.scan-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--primary);
+  color: #fff;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.scan-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.scan-btn-light {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.scan-btn-stop {
+  background: #fff0f3;
+  color: #e34267;
+}
+
+.scan-work {
+  max-width: 940px;
+  animation: ticketIn 0.35s ease both;
+}
+
+/* stats */
+
+.scan-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.scan-stat {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.scan-stat small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scan-stat h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.scan-stat-green h2 { color: var(--green); }
+.scan-stat-orange h2 { color: var(--orange); }
+.scan-stat-purple h2 { color: var(--primary); }
+
+.scan-progress {
+  height: 10px;
+  background: #eceef5;
+  border-radius: 999px;
+  margin: 16px 0 24px;
+  overflow: hidden;
+}
+
+.scan-progress > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--green));
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+/* two columns: scanner | attendees */
+
+.scan-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.scan-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.scan-panel h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* camera */
+
+.scan-camera-box {
+  position: relative;
+  min-height: 260px;
+  border-radius: 14px;
+  background: #0f1220;
+  overflow: hidden;
+}
+
+.scan-camera-box #qrReader {
+  width: 100%;
+  border: none !important;
+}
+
+.scan-camera-box #qrReader video {
+  width: 100% !important;
+  border-radius: 14px;
+}
+
+.qr-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: #aab0c7;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 20px;
+}
+
+.qr-placeholder span {
+  font-size: 40px;
+}
+
+.scan-camera-box.running .qr-placeholder {
+  display: none;
+}
+
+.scan-camera-actions {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.scan-camera-actions .scan-btn {
+  flex: 1;
+}
+
+/* result banner: green / yellow / red */
+
+.scan-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  animation: ticketIn 0.25s ease both;
+}
+
+.scan-result strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.scan-result p {
+  line-height: 1.4;
+}
+
+.scan-result-icon {
+  font-size: 28px;
+}
+
+.scan-result-name {
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.scan-result-meta {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.scan-result-idle { background: #f3f4f9; color: var(--muted); }
+.scan-result-loading { background: var(--primary-light); color: var(--primary); font-weight: 700; }
+.scan-result-ok { background: #e3f7ee; color: #14804f; border-color: #b9e8d1; }
+.scan-result-warn { background: #fff3d9; color: #8a5a00; border-color: #f6d98f; }
+.scan-result-bad { background: #ffe5ea; color: #b02544; border-color: #ffc2cf; }
+
+.scan-spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(104, 85, 232, 0.25);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: scanSpin 0.8s linear infinite;
+}
+
+@keyframes scanSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* manual entry */
+
+.scan-manual {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.scan-manual input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.scan-manual-label {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* attendee list */
+
+.attendee-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.attendee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.attendee-row:last-child {
+  border-bottom: none;
+}
+
+.attendee-info strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.attendee-info small,
+.attendee-status small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.attendee-status {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.attendee-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.attendee-in { background: #e3f7ee; color: #14804f; }
+.attendee-out { background: #eef0f6; color: var(--muted); }
+
+.attendee-empty {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 4px;
+  text-align: center;
+}
+
+/* phones */
+
+@media (max-width: 800px) {
+
+  .scan-stats { grid-template-columns: repeat(2, 1fr); }
+
+  .scan-columns { grid-template-columns: 1fr; }
+
+}

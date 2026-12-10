@@ -15,6 +15,8 @@
   >
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tickets.css">
+  <link rel="stylesheet" href="scanner.css">
 
   <!-- Socket.IO -->
   <script src="/socket.io/socket.io.js"></script>
@@ -441,6 +443,16 @@
       <button class="nav-item" data-page="registrations">
         🎟️
         <span>My Registrations</span>
+      </button>
+
+      <button class="nav-item student-only" data-page="tickets">
+        🎫
+        <span>My Tickets</span>
+      </button>
+
+      <button class="nav-item host-scan-only" data-page="scan">
+        📷
+        <span>Scan Tickets</span>
       </button>
 
       <button class="nav-item" data-page="recommendations">
@@ -1005,6 +1017,191 @@
           class="event-grid"
           id="myRegistrations"
         >
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= MY TICKETS ================= -->
+
+      <div
+        class="page"
+        id="page-tickets"
+      >
+
+        <div class="page-header">
+
+          <div>
+
+            <small>
+              ENTRY PASSES
+            </small>
+
+            <h1>
+              My Tickets
+            </h1>
+
+            <p>
+              Show the QR code at the event entrance to mark your attendance.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div
+          class="tickets-list"
+          id="ticketsList"
+        >
+
+        </div>
+
+      </div>
+
+
+      <!-- ================= SCAN TICKETS (HOST) ================= -->
+
+      <div
+        class="page"
+        id="page-scan"
+      >
+
+        <div class="page-header">
+
+          <div>
+
+            <small>
+              ATTENDANCE
+            </small>
+
+            <h1>
+              Scan Tickets
+            </h1>
+
+            <p>
+              Scan students' QR tickets at the entrance to mark attendance.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="scan-event-bar">
+
+          <label for="scanEventSelect">Event</label>
+
+          <select id="scanEventSelect">
+            <option value="">Loading your events...</option>
+          </select>
+
+          <button type="button" class="scan-btn scan-btn-light" id="scanRefreshBtn">
+            Refresh
+          </button>
+
+        </div>
+
+
+        <div class="empty" id="scanEmpty" style="display:none;"></div>
+
+
+        <div class="scan-work" id="scanWork" style="display:none;">
+
+          <div class="scan-stats">
+
+            <div class="scan-stat scan-stat-purple">
+              <small>Total Registered</small>
+              <h2 id="scanStatTotal">0</h2>
+            </div>
+
+            <div class="scan-stat scan-stat-green">
+              <small>Attended</small>
+              <h2 id="scanStatAttended">0</h2>
+            </div>
+
+            <div class="scan-stat scan-stat-orange">
+              <small>Not Attended</small>
+              <h2 id="scanStatNot">0</h2>
+            </div>
+
+            <div class="scan-stat">
+              <small>Attendance</small>
+              <h2 id="scanStatPercent">0%</h2>
+            </div>
+
+          </div>
+
+          <div class="scan-progress"><div id="scanProgressBar"></div></div>
+
+
+          <div class="scan-columns">
+
+            <section class="scan-panel">
+
+              <h2>QR Scanner</h2>
+
+              <div class="scan-camera-box" id="scanCameraBox">
+
+                <div id="qrReader"></div>
+
+                <div class="qr-placeholder" id="qrPlaceholder">
+                  <span>📷</span>
+                  Camera is off<br>Tap Start Camera to scan
+                </div>
+
+              </div>
+
+              <div class="scan-camera-actions">
+
+                <button type="button" class="scan-btn" id="scanStartBtn">
+                  Start Camera
+                </button>
+
+                <button type="button" class="scan-btn scan-btn-stop" id="scanStopBtn" style="display:none;">
+                  Stop Camera
+                </button>
+
+              </div>
+
+              <div class="scan-result scan-result-idle" id="scanResult"></div>
+
+              <form id="scanManualForm">
+
+                <label class="scan-manual-label" for="scanManualInput">
+                  No camera? Enter ticket ID
+                </label>
+
+                <div class="scan-manual">
+
+                  <input
+                    type="text"
+                    id="scanManualInput"
+                    placeholder="CP-XXXXXXXXXX"
+                    maxlength="20"
+                    autocomplete="off"
+                  >
+
+                  <button type="submit" class="scan-btn">
+                    Check In
+                  </button>
+
+                </div>
+
+              </form>
+
+            </section>
+
+
+            <section class="scan-panel">
+
+              <h2>Attendees</h2>
+
+              <div class="attendee-list" id="attendeeList"></div>
+
+            </section>
+
+          </div>
 
         </div>
 
@@ -1733,6 +1930,9 @@
 
 
 <script src="app.js"></script>
+<script src="tickets.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="scanner.js"></script>
 
 </body>
 </html>
