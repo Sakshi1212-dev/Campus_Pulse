@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tickets.css">
   <link rel="stylesheet" href="scanner.css">
+  <link rel="stylesheet" href="certificates.css">
 
   <!-- Socket.IO -->
   <script src="/socket.io/socket.io.js"></script>
@@ -1108,6 +1109,23 @@
 
         <div class="scan-work" id="scanWork" style="display:none;">
 
+          <div class="cert-host-card">
+
+            <div class="cert-host-text">
+              <strong>🏆 Certificates of completion</strong>
+              <small id="certHostHint">
+                Students you check in get a certificate right after the scan.
+              </small>
+            </div>
+
+            <label class="cert-switch" title="Give certificates for this event">
+              <input type="checkbox" id="certHostToggle">
+              <span class="cert-switch-track"></span>
+            </label>
+
+          </div>
+
+
           <div class="scan-stats">
 
             <div class="scan-stat scan-stat-purple">
@@ -1424,29 +1442,34 @@
         </div>
 
 
-        <div class="empty">
+        <div class="cert-verify" id="certVerifyBox">
 
-          <div>
-            🏆
-          </div>
+          <form id="certVerifyForm" autocomplete="off">
 
-          <h2>
-            No Certificates Yet
-          </h2>
+            <label for="certVerifyInput">Verify a certificate</label>
 
-          <p>
-            Attend events and your certificates
-            will appear here.
-          </p>
+            <div class="cert-verify-row">
 
-          <button
-            class="primary-btn"
-            data-page="events"
-          >
-            Explore Events
-          </button>
+              <input
+                id="certVerifyInput"
+                placeholder="CERT-XXXXXXXXXX"
+                maxlength="15"
+              >
+
+              <button type="submit" class="cert-btn cert-btn-light">
+                Verify
+              </button>
+
+            </div>
+
+          </form>
+
+          <div class="cert-verify-result" id="certVerifyResult"></div>
 
         </div>
+
+
+        <div class="cert-list" id="certList"></div>
 
       </div>
 
@@ -1903,6 +1926,26 @@
           </label>
 
 
+          <label class="cert-option">
+
+            <input
+              type="checkbox"
+              name="certificateEnabled"
+              id="certificateEnabledInput"
+            >
+
+            <span>
+              <strong>🏆 Give certificates of completion</strong>
+              <small>
+                Every student you check in at the door can download
+                a certificate right after the scan. You can
+                change this later from Scan Tickets.
+              </small>
+            </span>
+
+          </label>
+
+
           <button
             class="primary-btn"
             type="submit"
@@ -1933,6 +1976,7 @@
 <script src="tickets.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="scanner.js"></script>
+<script src="certificates.js"></script>
 
 </body>
 </html>

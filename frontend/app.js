@@ -252,7 +252,8 @@ if (eventForm) {
            description: formData.get("description"),
            venue: formData.get("venue"),
            date: formData.get("date"),
-           capacity: Number(formData.get("capacity"))
+           capacity: Number(formData.get("capacity")),
+           certificateEnabled: formData.get("certificateEnabled") === "on"
         };
 
         console.log("Event being sent:", eventData);

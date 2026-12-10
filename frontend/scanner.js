@@ -4,6 +4,7 @@
 
 const SCAN_EVENTS_API = "http://localhost:5000/api/events";
 const SCAN_TICKETS_API = "http://localhost:5000/api/tickets";
+const SCAN_CERT_API = "http://localhost:5000/api/certificates";
 
 let scanEvents = [];
 let scanSelectedEventId = "";
@@ -139,6 +140,82 @@ function onScanEventChange() {
 
     if (scanSelectedEventId) {
         refreshAttendance();
+    }
+
+    syncCertificateToggle();
+
+}
+
+
+// ==========================================
+// CERTIFICATES SWITCH (per event)
+// ==========================================
+
+function selectedScanEvent() {
+
+    return scanEvents.find(event => event._id === scanSelectedEventId) || null;
+
+}
+
+function syncCertificateToggle() {
+
+    const toggle = scanEl("certHostToggle");
+    const hint = scanEl("certHostHint");
+
+    if (!toggle) return;
+
+    const event = selectedScanEvent();
+
+    toggle.checked = !!(event && event.certificateEnabled);
+    toggle.disabled = false;
+
+    if (hint) {
+        hint.textContent = toggle.checked
+            ? "ON - students you check in get a certificate right after the scan."
+            : "OFF - turn on to give checked-in students a certificate right after the scan.";
+    }
+
+}
+
+async function onCertificateToggle() {
+
+    const toggle = scanEl("certHostToggle");
+    const event = selectedScanEvent();
+
+    if (!toggle || !event) return;
+
+    const wanted = toggle.checked;
+
+    toggle.disabled = true;
+
+    try {
+
+        const response = await authFetch(`${SCAN_CERT_API}/event/${event._id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ enabled: wanted })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) throw new Error(data.message || "Request failed");
+
+        event.certificateEnabled = data.certificateEnabled;
+
+        showToast(data.message || "Saved");
+
+    } catch (error) {
+
+        console.error("CERTIFICATE TOGGLE ERROR:", error);
+
+        toggle.checked = !wanted; // put it back
+
+        showToast(error.message || "Could not change certificates");
+
+    } finally {
+
+        syncCertificateToggle();
+
     }
 
 }
@@ -487,6 +564,8 @@ scanEl("scanRefreshBtn").addEventListener("click", () => {
     loadScanPage();
 
 });
+
+scanEl("certHostToggle").addEventListener("change", onCertificateToggle);
 
 scanEl("scanStartBtn").addEventListener("click", startScanner);
 scanEl("scanStopBtn").addEventListener("click", stopScanner);

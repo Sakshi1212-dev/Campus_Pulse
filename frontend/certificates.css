@@ -1,0 +1,167 @@
+/* CampusPulse - Certificates of completion */
+
+/* ---------- Create-event checkbox ---------- */
+.cert-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px dashed #c9c2f5;
+  border-radius: 16px;
+  background: #f7f5ff;
+  cursor: pointer;
+}
+
+.cert-option input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: #6855e8;
+  flex-shrink: 0;
+}
+
+.cert-option span { display: flex; flex-direction: column; gap: 4px; }
+.cert-option small { color: #6b6b80; font-weight: 500; line-height: 1.45; }
+
+/* ---------- Host switch on the Scan page ---------- */
+.cert-host-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e6e3f7;
+}
+
+.cert-host-text { display: flex; flex-direction: column; gap: 4px; }
+.cert-host-text small { color: #6b6b80; }
+
+.cert-switch { position: relative; display: inline-block; width: 52px; height: 30px; flex-shrink: 0; }
+.cert-switch input { opacity: 0; width: 0; height: 0; }
+
+.cert-switch-track {
+  position: absolute;
+  inset: 0;
+  background: #cfcde0;
+  border-radius: 999px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.cert-switch-track::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.cert-switch input:checked + .cert-switch-track { background: #21b573; }
+.cert-switch input:checked + .cert-switch-track::before { transform: translateX(22px); }
+.cert-switch input:disabled + .cert-switch-track { opacity: 0.6; cursor: wait; }
+
+/* ---------- Certificates page ---------- */
+.cert-list { display: flex; flex-direction: column; gap: 16px; }
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid #e6e3f7;
+  border-left: 6px solid #d9b45a;
+  border-radius: 18px;
+  flex-wrap: wrap;
+}
+
+.cert-card-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  background: #fff6dc;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.cert-card-body { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+.cert-card-body small { color: #6855e8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.cert-card-body h3 { margin: 0; }
+.cert-card-body p { margin: 0; color: #6b6b80; }
+
+.cert-card-id {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1effd;
+  color: #4a3fc0;
+  font: 700 12px/1.6 monospace;
+}
+
+.cert-card-actions { display: flex; gap: 10px; }
+
+.cert-btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #6855e8;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cert-btn:hover { filter: brightness(1.08); }
+.cert-btn-light { background: #efedfc; color: #4a3fc0; }
+
+.cert-skeleton {
+  height: 104px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #f0eefb 25%, #f8f7fe 50%, #f0eefb 75%);
+  background-size: 200% 100%;
+  animation: certShimmer 1.2s infinite;
+}
+
+@keyframes certShimmer { to { background-position: -200% 0; } }
+
+/* ---------- Verify box ---------- */
+.cert-verify {
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid #e6e3f7;
+  border-radius: 16px;
+}
+
+.cert-verify label { display: block; font-weight: 700; margin-bottom: 10px; }
+.cert-verify-row { display: flex; gap: 10px; }
+
+.cert-verify-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1.5px solid #d9d6ee;
+  border-radius: 12px;
+  font: 600 15px monospace;
+  text-transform: uppercase;
+}
+
+.cert-verify-result { margin-top: 12px; line-height: 1.5; }
+.cert-verify-result:empty { display: none; }
+.cert-ok { color: #12794f; }
+.cert-bad { color: #c0392b; }
+
+@media (max-width: 600px) {
+  .cert-card-actions { width: 100%; }
+  .cert-card-actions .cert-btn { flex: 1; }
+  .cert-host-card { align-items: flex-start; }
+}
