@@ -1,26 +1,4 @@
-// =====================================================================
-// EVENT LIFECYCLE — the single place that defines what happens to an
-// event, and to the registrations attached to it, at every stage.
-//
-//   STATUS      MEANING                      SHOWN IN   NEW         REGISTRATIONS
-//                                            LISTS?     SIGN-UPS?
-//   ---------   --------------------------   --------   ---------   ----------------------------------
-//   active      upcoming, seats left         yes        yes         kept; students may cancel theirs
-//   full        upcoming, no seats left      yes        no          kept; reopens to "active" the moment
-//                                                                   someone cancels
-//   completed   the date has passed          no         no          kept FOREVER as participation
-//   (archived)  (archived, never deleted)                           history; cannot be cancelled
-//   cancelled   host/admin removed it AFTER  no         no          kept; every registered student is
-//               students had registered                             notified
-//
-//   An event nobody registered for can simply be deleted.
-//   An event that has already taken place and has registrations is
-//   never deleted — it is history.
-//
-// The database is the source of truth. "full" is only a cached label
-// derived from the real registration count, and repairCapacityStatuses()
-// re-derives it, so a missed update can never leave it wrong for long.
-// =====================================================================
+
 
 const Event = require("../models/Event");
 const Registration = require("../models/Registration");

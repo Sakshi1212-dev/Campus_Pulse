@@ -38,13 +38,7 @@ const notificationSchema = new mongoose.Schema(
     }
 );
 
-// Real-time "nudge": whenever a notification is saved ANYWHERE in the app
-// (registration confirmed, host message, event cancelled, reminders...),
-// tell that user's open pages to reload their notifications. The
-// notification itself is already safely in the database — this message
-// is only a shortcut, so if it is missed nothing is lost; the page also
-// reloads on reconnect and on its normal poll.
-// Wrapped in try/catch so a socket problem can never make saving fail.
+
 notificationSchema.post("save", function (doc) {
 
     try {

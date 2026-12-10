@@ -1,16 +1,3 @@
-// =====================================================================
-// REAL-TIME HELPERS
-//
-// Socket messages are only a convenience "nudge" so a page can update
-// without waiting for its next poll. The DATABASE is always the source
-// of truth: every message here is also stored (notifications, events,
-// registrations), and the frontend reloads from the database when it
-// reconnects — so a missed socket message never loses anything.
-//
-// Every authenticated socket is placed in two kinds of room (see
-// socketSecurity.js):  user:<id>  (just that person)  and  role:<role>.
-// Messages are sent to those rooms, never to every connection.
-// =====================================================================
 
 let io = null;
 

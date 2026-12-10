@@ -1,13 +1,4 @@
-// =====================================================================
-// SOCKET.IO SECURITY
-//   1. Only the origins listed in ALLOWED_ORIGINS may connect
-//      (instead of the wildcard "*").
-//   2. A socket must present a valid JWT. Anonymous connections are
-//      refused, exactly like the REST API.
-//   3. Each socket joins private rooms (user:<id>, role:<role>) so
-//      messages go only to the people they are meant for.
-//   4. A socket is disconnected when its token expires.
-// =====================================================================
+
 
 const jwt = require("jsonwebtoken");
 
@@ -17,9 +8,7 @@ function normalizeOrigin(origin) {
     return String(origin).trim().replace(/\/+$/, "");
 }
 
-// ALLOWED_ORIGINS is a comma-separated list, e.g.
-//   ALLOWED_ORIGINS=https://campuspulse.example.com
-// With nothing set, only this server on localhost is allowed.
+
 function parseAllowedOrigins(value, port = 5000) {
 
     const raw = value && value.trim()
@@ -30,9 +19,7 @@ function parseAllowedOrigins(value, port = 5000) {
 
 }
 
-// A request with no Origin header (same-origin page loads, curl, mobile
-// apps) is allowed through this check — it still has to pass the JWT
-// check below. A browser on another website always sends its Origin.
+
 function isOriginAllowed(origin, allowedOrigins) {
 
     if (!origin) return true;
