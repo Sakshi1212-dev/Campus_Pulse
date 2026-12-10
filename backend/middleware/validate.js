@@ -30,6 +30,7 @@ const eventValidation = [
     body("description").trim().notEmpty().withMessage("Description is required"),
     body("venue").trim().notEmpty().withMessage("Venue is required"),
     body("date").isISO8601().withMessage("A valid date is required"),
+    body("certificateEnabled").optional().isBoolean().withMessage("certificateEnabled must be true or false"),
     body("capacity").optional().isInt({ min: 1 }).withMessage("Capacity must be a positive number")
 ];
 

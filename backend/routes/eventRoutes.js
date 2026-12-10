@@ -114,7 +114,8 @@ router.post(
             description,
             venue,
             date,
-            capacity
+            capacity,
+            certificateEnabled
         } = req.body;
 
         // The host is whoever the verified token says it is —
@@ -139,6 +140,9 @@ router.post(
             venue,
             date,
             capacity,
+
+            // Host's choice: give completion certificates or not
+            certificateEnabled: certificateEnabled === true || certificateEnabled === "true",
 
             createdBy: userId
 

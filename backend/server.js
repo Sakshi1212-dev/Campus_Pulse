@@ -88,6 +88,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const authRoutes = require("./routes/authRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 const attendanceRoutes = require("./routes/attendanceRoutes");
+const certificateRoutes = require("./routes/certificateRoutes");
 
 app.use("/api/events", eventRoutes);
 app.use("/api/users", userRoutes);
@@ -101,6 +102,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/events", attendanceRoutes);
+app.use("/api/certificates", certificateRoutes);
 
 // ================================
 // STATIC FRONTEND
@@ -146,6 +148,7 @@ app.use((err, req, res, next) => {
 // `endTime` below with `event.endDate`.
 
 const Event = require("./models/Event");
+const { issueDueCertificates } = require("./utils/certificates");
 
 const EVENT_DEFAULT_DURATION_HOURS =
     Number(process.env.EVENT_DEFAULT_DURATION_HOURS) || 3;
@@ -211,6 +214,15 @@ async function checkEventStartAndEnd() {
 
             }
 
+        }
+
+        // ---- CERTIFICATES OF COMPLETION ----
+        // For events that have ended and whose host switched
+        // certificates on, give every checked-in student theirs.
+        try {
+            await issueDueCertificates();
+        } catch (certError) {
+            console.error("Certificate issue pass failed:", certError.message);
         }
 
         // ---- MARK PAST EVENTS AS COMPLETED ----

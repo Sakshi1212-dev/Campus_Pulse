@@ -38,6 +38,20 @@ const eventSchema = new mongoose.Schema(
             required: true
         },
 
+        // Certificate of completion. OFF by default - the host opts in
+        // (when creating the event, or later from the Scan Tickets
+        // page). Once the event has ended, every student who was
+        // checked in at the door can get a certificate.
+        certificateEnabled: {
+            type: Boolean,
+            default: false
+        },
+
+        // Set once the automatic "event ended" certificate pass has run.
+        certificatesIssuedAt: {
+            type: Date
+        },
+
         // Used so the server only sends the "event started" /
         // "event ended" popup ONCE per event, not every time
         // it checks.

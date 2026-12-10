@@ -44,6 +44,12 @@ const registrationSchema = new mongoose.Schema(
             default: "not_checked_in"
         },
         checkedInAt: { type: Date },
+
+        // ---------- CERTIFICATE OF COMPLETION ----------
+        // Created once, the first time the student is eligible
+        // (event ended + certificates enabled + checked in).
+        certificateId: { type: String },
+        certificateIssuedAt: { type: Date },
         checkedInBy: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User"
@@ -59,6 +65,10 @@ registrationSchema.index({ userId: 1, eventId: 1 }, { unique: true });
 // Ticket ids must be unique. "sparse" lets older registrations that
 // don't have a ticket yet exist without clashing with each other.
 registrationSchema.index({ ticketId: 1 }, { unique: true, sparse: true });
+
+// Certificate ids are public (printed on the certificate, used to
+// verify it), so they must be unique too.
+registrationSchema.index({ certificateId: 1 }, { unique: true, sparse: true });
 
 // Speeds up the attendance list / stats for one event.
 registrationSchema.index({ eventId: 1, attendanceStatus: 1 });

@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const Registration = require("../models/Registration");
 const Event = require("../models/Event");
 const { verifyToken, requireRole } = require("../middleware/auth");
+const { issueCertificateForRegistration } = require("../utils/certificates");
 const {
     issueTicket,
     qrDataUrl,
@@ -286,6 +287,14 @@ router.post("/verify", verifyToken, requireRole("host", "admin"), async (req, re
         );
 
         if (checkedIn) {
+
+            // Certificates ON for this event -> the student gets theirs now
+            try {
+                await issueCertificateForRegistration(event, checkedIn._id, checkedIn.userId);
+            } catch (certError) {
+                console.error("Certificate issue at check-in failed:", certError.message);
+            }
+
             return reply(res, 200, "valid", "Valid ticket: attendance marked successfully", {
                 attendee: { name: checkedIn.name, ticketId, checkedInAt: now }
             });

@@ -59,7 +59,7 @@ router.get("/host/mine", verifyToken, requireRole("host", "admin"), async (req, 
             .find(filter)
             .sort({ date: -1 })
             .limit(200)
-            .select("title category venue date status")
+            .select("title category venue date status certificateEnabled")
             .lean();
 
         const counts = await Registration.aggregate([
