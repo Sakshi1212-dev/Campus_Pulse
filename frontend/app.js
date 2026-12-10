@@ -4149,30 +4149,34 @@ async function adminDeleteRegistration(registrationId) {
     }
 
 }
-
 // ==========================================
 // LOGOUT
 // ==========================================
-//
-// Clears the saved session (token + user) and drops the
-// person back to the login screen. A full page reload is the
-// simplest reliable way to reset every widget/list back to
-// its logged-out state, rather than manually un-rendering
-// everything the dashboard filled in.
 
+function handleLogout() {
+
+    localStorage.removeItem("campusToken");
+    localStorage.removeItem("campusUser");
+
+    window.location.reload();
+
+}
+
+// Settings page button
 const logoutBtn = document.getElementById("logoutBtn");
 
 if (logoutBtn) {
+    logoutBtn.addEventListener("click", handleLogout);
+}
 
-    logoutBtn.addEventListener("click", function () {
+// Edit Profile popup button
+const editProfileLogoutBtn = document.getElementById("editProfileLogoutBtn");
 
-        localStorage.removeItem("campusToken");
-        localStorage.removeItem("campusUser");
-
-        window.location.reload();
-
+if (editProfileLogoutBtn) {
+    editProfileLogoutBtn.addEventListener("click", function () {
+        document.getElementById("editProfileModal").style.display = "none";
+        handleLogout();
     });
-
 }
 
 
