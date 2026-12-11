@@ -14,7 +14,10 @@ function handleValidation(req, res, next) {
 const signupValidation = [
     body("name").trim().notEmpty().withMessage("Name is required"),
     body("email").trim().isEmail().withMessage("A valid email is required"),
-    body("password").isLength({ min: 6 }).withMessage("Password must be at least 6 characters"),
+    body("password")
+        .isLength({ min: 8 }).withMessage("Password must be at least 8 characters")
+        .matches(/[A-Za-z]/).withMessage("Password must contain a letter")
+        .matches(/[0-9]/).withMessage("Password must contain a number"),
     body("college").trim().notEmpty().withMessage("College is required"),
     body("role").optional().isIn(["student", "host"]).withMessage("Role must be student or host")
 ];

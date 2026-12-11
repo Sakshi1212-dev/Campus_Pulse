@@ -9,13 +9,17 @@ const {
     signupValidation,
     loginValidation
 } = require("../middleware/validate");
-const { verifyToken } = require("../middleware/auth");
+const { verifyToken, requireRole } = require("../middleware/auth");
+const { loginLimiter, signupLimiter } = require("../middleware/rateLimit");
 
 // =====================================
-// GET ALL USERS
+// GET ALL USERS  (admin only)
 // =====================================
+//
+// This used to be open to anyone, which leaked every user's name, email,
+// college and role. Admins have their own copy at /api/admin/users.
 
-router.get("/", async (req, res) => {
+router.get("/", verifyToken, requireRole("admin"), async (req, res) => {
     
 
     try {
@@ -40,7 +44,7 @@ router.get("/", async (req, res) => {
 // SIGNUP
 // =====================================
 
-router.post("/signup", signupValidation, handleValidation, async (req, res) => {
+router.post("/signup", signupLimiter, signupValidation, handleValidation, async (req, res) => {
 
     try {
 
@@ -164,7 +168,7 @@ router.post("/signup", signupValidation, handleValidation, async (req, res) => {
 // LOGIN
 // =====================================
 
-router.post("/login", loginValidation, handleValidation, async (req, res) => {
+router.post("/login", loginLimiter, loginValidation, handleValidation, async (req, res) => {
 
     try {
 

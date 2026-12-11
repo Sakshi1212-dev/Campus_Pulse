@@ -20,6 +20,13 @@ const app = express();
 // Create a raw HTTP server wrapping the Express app, so
 // Socket.IO can attach to the SAME server/port (still
 // localhost:5000) instead of needing a separate one.
+// Refuse to start with a missing or weak token secret: anyone who knows
+// the secret can forge a token for any user, including an admin.
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    console.error("JWT_SECRET is missing or shorter than 32 characters. Set a long random value in backend/.env and restart.");
+    process.exit(1);
+}
+
 const server = http.createServer(app);
 
 const io = new Server(server, {
